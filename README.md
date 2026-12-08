@@ -89,6 +89,26 @@ proces `pythonw.exe` → *Ukončit úlohu*.
 > ⚠️ Bez okna o běhu programu nikdo u počítače neví. Používej ho proto jen na
 > vlastním počítači, nebo tam, kde k tomu máš výslovné povolení.
 
+### Vytvoření samostatného `.exe`
+
+Chceš-li z programu udělat jeden spustitelný soubor, který se ve Správci úloh
+zobrazí pod vlastním názvem (např. `keylogger.exe`) místo `pythonw.exe`,
+použij [PyInstaller](https://pyinstaller.org/):
+
+```bash
+pip install pyinstaller
+```
+```bash
+pyinstaller --onefile --noconsole --name keylogger Keylogger.py
+```
+
+Hotový soubor najdeš v `dist\keylogger.exe`. Nebo stačí dvojklik na přiložený
+**`vytvorit_exe.bat`**.
+
+> Název (`--name`) zvol poctivě tak, aby odpovídal tomu, co program dělá —
+> ne aby se vydával za jiný známý program. Maskování sledovacího nástroje za
+> neškodnou aplikaci je technika malwaru a tento projekt ji záměrně nepodporuje.
+
 ---
 
 ## ⚙️ Konfigurace

@@ -5,3 +5,8 @@ __pycache__/
 # vystupni log se zaznamem klaves (nepatri do repozitare)
 demo.txt
 *.log
+
+# vystupy PyInstalleru
+build/
+dist/
+*.spec
