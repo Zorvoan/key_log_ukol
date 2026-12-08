@@ -8,11 +8,19 @@ rem
 rem  Pred prvnim pouzitim jednou nainstaluj PyInstaller:
 rem      pip install pyinstaller
 rem
+rem  VLASTNI IKONA:
+rem  Pokud do teto slozky das soubor "icona.ico", pouzije se
+rem  jako ikona .exe. Jinak se exe vytvori bez vlastni ikony.
+rem  (Potreba format .ico - .png/.jpg lze prevest napr. online.)
+rem
 rem  --onefile    = vse zabali do jednoho .exe
 rem  --noconsole  = spousti se bez konzoloveho okna
-rem  --name       = nazev vysledneho .exe (pojmenuj poctive,
-rem                 ne jako jiny znamy program)
+rem  --name       = nazev vysledneho .exe (pojmenuj poctive)
+rem  --icon       = vlastni ikona souboru
 rem ============================================================
 
-pyinstaller --onefile --noconsole --name keylogger Keylogger.py
+set ICON=
+if exist "%~dp0icona.ico" set ICON=--icon "%~dp0icona.ico"
+
+pyinstaller --onefile --noconsole --name keylogger %ICON% Keylogger.py
 pause

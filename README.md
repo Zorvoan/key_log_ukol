@@ -105,7 +105,23 @@ pyinstaller --onefile --noconsole --name keylogger Keylogger.py
 Hotový soubor najdeš v `dist\keylogger.exe`. Nebo stačí dvojklik na přiložený
 **`vytvorit_exe.bat`**.
 
-> Název (`--name`) zvol poctivě tak, aby odpovídal tomu, co program dělá —
+#### Vlastní ikona
+
+1. Připrav si obrázek ve formátu **`.ico`** (klasický Windows formát ikon).
+   `.png` nebo `.jpg` můžeš převést např. některým online převodníkem
+   (hledej „png to ico").
+2. Ulož ho do složky projektu pod názvem **`icona.ico`** — přiložený
+   `vytvorit_exe.bat` si ho pak automaticky použije.
+
+Ručně přes PyInstaller:
+```bash
+pyinstaller --onefile --noconsole --name keylogger --icon icona.ico Keylogger.py
+```
+
+> 💡 Pokud se ve Windows ikona hned nezmění, bývá to cache Průzkumníka —
+> pomůže odhlášení/přihlášení nebo restart.
+
+> Název i ikonu zvol poctivě tak, aby odpovídaly tomu, co program dělá —
 > ne aby se vydával za jiný známý program. Maskování sledovacího nástroje za
 > neškodnou aplikaci je technika malwaru a tento projekt ji záměrně nepodporuje.
 
