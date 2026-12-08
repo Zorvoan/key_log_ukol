@@ -1,38 +1,129 @@
-# Keylogger-in-Python
+<div align="center">
 
-Jednoduchý keylogger v Pythonu pro školní účely. Zaznamenává stisky kláves
-a ukládá je do textového souboru na disku. **Nic neodesílá po síti ani
-e-mailem a nespouští se sám po restartu počítače** – musí se spustit ručně.
+# ⌨️ Keylogger in Python
 
-### ⚠️ Upozornění
+**Jednoduchý keylogger v Pythonu zaznamenávající stisky kláves do lokálního textového souboru.**
 
-**Tento projekt je pouze pro vzdělávací účely.** Keyloggery lze zneužít,
-což je nezákonné a neetické. Spouštěj ho jen na vlastním počítači, nebo tam,
-kde k tomu máš výslovné povolení.
+[![Python](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
+[![pynput](https://img.shields.io/badge/pynput-keyboard-green.svg)](https://pypi.org/project/pynput/)
+[![Účel](https://img.shields.io/badge/účel-vzdělávací-orange.svg)](#️-upozornění)
 
-## Co to umí
-- Zaznamenává stisky kláves
-- Ukládá je do textového souboru (viz `txt_file_path` v `constant.py`)
-- Ke každému spuštění přidá do souboru časovou značku
+</div>
 
-## Požadavky
-- Python 3.x
-- knihovna `pynput`
+---
 
-## Instalace
+## 📖 O projektu
+
+Tento program sleduje stisky kláves a průběžně je zapisuje do textového souboru
+na disku. Vznikl jako **školní úkol** pro demonstraci práce s knihovnou
+[`pynput`](https://pypi.org/project/pynput/) a událostmi klávesnice v Pythonu.
+
+Program **nic neodesílá po síti ani e-mailem**, **neběží skrytě** a
+**nespouští se sám po restartu počítače** — musí být spuštěn ručně a běží
+jen v okně, ve kterém byl zapnut.
+
+---
+
+## ⚠️ Upozornění
+
+> **Tento projekt slouží výhradně ke vzdělávacím účelům.**
+>
+> Keyloggery lze zneužít k neoprávněnému sledování, což je ve většině zemí
+> **nezákonné a neetické**. Program spouštěj pouze na **vlastním počítači**,
+> nebo tam, kde k tomu máš **výslovné povolení** vlastníka zařízení.
+> Autor nenese odpovědnost za jakékoli zneužití.
+
+---
+
+## ✨ Vlastnosti
+
+- 📝 Zaznamenává stisky kláves a ukládá je do textového souboru
+- 🕒 Při každém spuštění zapíše do souboru časovou značku
+- 🔤 Převádí speciální klávesy do čitelné podoby (mezera, Enter → nový řádek, …)
+- 💾 Všechna data zůstávají **lokálně** — žádné odesílání ven
+- 🪶 Minimální závislosti (pouze `pynput`)
+
+---
+
+## 📦 Požadavky
+
+- **Python 3.x**
+- Knihovna [`pynput`](https://pypi.org/project/pynput/) (viz `requirements.txt`)
+
+---
+
+## 🚀 Instalace a spuštění
+
+**1. Naklonuj repozitář**
+```bash
+git clone https://github.com/Zorvoan/key_log_ukol.git
+cd key_log_ukol
+```
+
+**2. Nainstaluj závislosti**
 ```bash
 pip install -r requirements.txt
 ```
 
-## Spuštění
+**3. Spusť program**
 ```bash
 python Keylogger.py
 ```
-Program běží, dokud ho neukončíš (např. `Ctrl + C` v konzoli, nebo zavřením
-okna). Zaznamenané klávesy najdeš v souboru `demo.txt` ve stejné složce.
 
-## Konfigurace
-V souboru `constant.py` můžeš změnit název výstupního souboru:
+Program běží, dokud ho neukončíš (`Ctrl + C` v konzoli nebo zavřením okna).
+Zaznamenané klávesy najdeš v souboru `demo.txt` ve stejné složce.
+
+---
+
+## ⚙️ Konfigurace
+
+Nastavení se nachází v souboru [`constant.py`](constant.py):
+
+| Proměnná        | Popis                                   | Výchozí hodnota |
+|-----------------|-----------------------------------------|-----------------|
+| `txt_file_path` | Cesta k výstupnímu souboru se záznamy   | `"demo.txt"`    |
+| `user_name`     | Jmenovka počítače / uživatele (jen info) | `"test_PC"`     |
+
+Příklad změny výstupního souboru:
 ```python
-txt_file_path = "demo.txt"
+txt_file_path = "zaznam.txt"
 ```
+
+---
+
+## 🗂️ Struktura projektu
+
+```
+key_log_ukol/
+├── Keylogger.py                 # hlavní program – odchyt a zápis kláves
+├── constant.py                  # konfigurace (cesta k souboru, jmenovka)
+├── requirements.txt             # seznam závislostí
+├── my_notes_pynput_library.py   # pomocné poznámky k pynput (nepoužívá se při běhu)
+└── README.md
+```
+
+---
+
+## 🔍 Jak to funguje
+
+1. Po spuštění program zapíše do výstupního souboru časovou značku začátku záznamu.
+2. Pomocí `pynput.keyboard.Listener` naslouchá stiskům kláves.
+3. Každý stisk převede na znak (speciální klávesy jako `Key.space` nebo
+   `Key.enter` nahradí mezerou / novým řádkem) a připojí ho do textového souboru.
+4. Běží tak dlouho, dokud ho ručně neukončíš.
+
+---
+
+## 🛑 Ukončení
+
+- **Konzole:** stiskni `Ctrl + C` v okně, kde program běží.
+- **Okno:** jednoduše ho zavři.
+
+Program se po restartu počítače **sám nespustí** — žádný automatický start
+není nastaven.
+
+---
+
+<div align="center">
+<sub>Vytvořeno jako školní úkol · pouze pro vzdělávací účely</sub>
+</div>
