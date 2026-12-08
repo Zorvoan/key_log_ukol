@@ -73,6 +73,22 @@ python Keylogger.py
 Program běží, dokud ho neukončíš (`Ctrl + C` v konzoli nebo zavřením okna).
 Zaznamenané klávesy najdeš v souboru `demo.txt` ve stejné složce.
 
+### Spuštění na pozadí (bez okna)
+
+Pokud chceš program spustit bez konzolového okna, použij `pythonw`:
+
+```bash
+pyw Keylogger.py
+```
+
+Nebo stačí dvojklik na přiložený soubor **`spustit_na_pozadi.bat`**.
+
+**Ukončení:** Správce úloh (`Ctrl + Shift + Esc`) → záložka *Podrobnosti* →
+proces `pythonw.exe` → *Ukončit úlohu*.
+
+> ⚠️ Bez okna o běhu programu nikdo u počítače neví. Používej ho proto jen na
+> vlastním počítači, nebo tam, kde k tomu máš výslovné povolení.
+
 ---
 
 ## ⚙️ Konfigurace
