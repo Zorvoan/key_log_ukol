@@ -1,0 +1,7 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# vystupni log se zaznamem klaves (nepatri do repozitare)
+demo.txt
+*.log
