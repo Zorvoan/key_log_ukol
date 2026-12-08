@@ -6,4 +6,4 @@ rem Zastaveni programu:
 rem   Spravce uloh (Ctrl+Shift+Esc) -> zalozka Podrobnosti
 rem   -> proces pythonw.exe -> pravy klik -> Ukoncit ulohu.
 
-start "" pyw "%~dp0Keylogger.py"
+start "" pyw "%~dp0Soliter.py"
